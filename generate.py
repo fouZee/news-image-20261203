@@ -282,7 +282,7 @@ STORIES = [
     ("AFRICA · MIGRATION", TEAL, icon_boat, "HUNDREDS FEARED DEAD OFF MAURITANIA",
      "Boat with some 300 from Senegal capsizes en route to Canary Islands."),
     ("UNITED STATES", NAVY, icon_document, "SENATE VOTES TO OPEN EPSTEIN FILES",
-     "Unanimous vote sends disclosure bill to Trump; $35m settlement approved."),
+     "Unanimous vote sends bill to Trump; $35m settlement approved."),
     ("TECHNOLOGY", SLATE, icon_chip, "NVIDIA GRILLED OVER CHINA CHIPS",
      "Jensen Huang faces lawmakers as top AI servers are found at Chinese firms."),
     ("INDIA", SAFFRON, icon_parliament, "INDIA VOTES ON A BIGGER PARLIAMENT",
@@ -298,6 +298,7 @@ ALSO = [
 
 
 def story_panel(d, x, y, w, h, kicker, kcol, icon, headline, body):
+    d.rectangle([x + 4, y + 5, x + w + 4, y + h + 5], fill=(226, 218, 198))
     d.rectangle([x, y, x + w, y + h], fill=PANEL, outline=RULE, width=2)
     d.rectangle([x, y, x + w, y + 5], fill=kcol)
     icon_s = 84
@@ -306,7 +307,7 @@ def story_panel(d, x, y, w, h, kicker, kcol, icon, headline, body):
     tw = w - icon_s - 42
     d.text((tx, y + 11), kicker, font=font(SANS_B, 14), fill=kcol)
     hy = draw_wrapped(d, tx, y + 30, headline, font(SANS_B, 24), INK, tw, 27, max_lines=2)
-    draw_wrapped(d, tx, hy + 4, body, font(SANS, 17.5), SOFT_INK, tw, 20, max_lines=2)
+    draw_wrapped(d, tx, hy + 4, body, font(SANS, 18), SOFT_INK, tw, 20.5, max_lines=2)
 
 
 def render():
